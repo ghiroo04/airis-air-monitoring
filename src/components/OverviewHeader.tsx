@@ -123,10 +123,11 @@ export function OverviewHeader({
           </div>
 
           <div className="mx-auto flex w-full max-w-[1220px] flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-4">
-            <div className="flex items-center justify-between gap-3 md:contents">
+            <div className="flex w-full min-w-0 items-center justify-between gap-3 md:contents">
               <AirisLogo size="md" onClick={resetHandler} />
 
-              <div className="flex items-center gap-2 md:order-3 sm:gap-2.5">
+              <div className="flex shrink-0 items-center gap-2 md:order-3 sm:gap-2.5">
+                <div className="hidden min-w-0 md:block">
                 <LocationLiveBadge
                   locationName={data.locationName}
                   isAtDefault={isAtDefault}
@@ -135,6 +136,7 @@ export function OverviewHeader({
                   isLoading={isLoading}
                   error={error}
                 />
+</div>
                 <HeaderRightActions
                   data={data}
                   isAtDefault={isAtDefault}

@@ -297,7 +297,7 @@ export function OverviewView({
           <img
             src={mainDashboardBg}
             alt=""
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[38%_center] sm:object-center"
             draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-white/55 via-white/20 to-transparent" />
@@ -338,7 +338,7 @@ export function OverviewView({
           >
             <motion.div
               variants={fadeUpItem}
-              className="flex flex-col justify-between gap-6 lg:col-span-6"
+              className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-6"
             >
               <div className="space-y-3.5">
                 <motion.div
@@ -405,7 +405,7 @@ export function OverviewView({
                     delay: 0.22,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="max-w-lg text-sm leading-[22px] text-[#334155] sm:text-[15px] sm:leading-6"
+                  className="max-w-lg break-words text-sm leading-[22px] text-[#334155] sm:text-[15px] sm:leading-6"
                 >
                   Pantau indeks kualitas udara (US AQI), konsentrasi polutan
                   PM2.5, PM10, CO, NO2, serta suhu dan kelembapan per jam.
@@ -417,7 +417,7 @@ export function OverviewView({
 
             <motion.div
               variants={fadeUpItem}
-              className="relative lg:col-span-6"
+              className="relative min-w-0 lg:col-span-6"
             >
               <MapPreviewCard
                 lat={data.lat}

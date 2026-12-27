@@ -74,8 +74,8 @@ export function AqiStatusCard({
     <div
       role="region"
       aria-label={`Indeks Kualitas Udara: ${current.indicator}`}
-      className={`airis-glass-aqi relative overflow-hidden rounded-2xl border border-white/45 text-white ${indicatorStyle.cardGradient} ${
-        compact ? 'p-4' : 'px-5 py-4 sm:px-6 sm:py-5'
+      className={`airis-glass-aqi relative box-border w-full max-w-full min-w-0 overflow-hidden rounded-2xl border border-white/45 text-white ${indicatorStyle.cardGradient} ${
+        compact ? 'p-4' : 'px-4 py-4 sm:px-6 sm:py-5'
       }`}
     >
       {/* Efek kilau diagonal kartu */}
@@ -101,14 +101,14 @@ export function AqiStatusCard({
       </div>
 
       <div
-        className={`relative z-10 flex items-center justify-between gap-3 [text-shadow:0_1px_2px_rgba(15,23,42,0.14)] ${
+        className={`relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:flex-nowrap [text-shadow:0_1px_2px_rgba(15,23,42,0.14)] ${
           compact ? 'mt-3' : 'mt-3.5 sm:gap-5'
         }`}
       >
-        <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+        <div className="flex max-w-full min-w-0 items-center gap-3 sm:gap-4">
           <div
             className={`flex shrink-0 flex-col items-center justify-center rounded-xl border border-white/45 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-md ${
-              compact ? 'min-w-[60px] px-2.5 py-2' : 'min-w-[76px] px-3.5 py-2.5'
+              compact ? 'min-w-[60px] px-2.5 py-2' : 'min-w-[64px] px-3 py-2.5 sm:min-w-[76px] sm:px-3.5'
             }`}
           >
             <span
@@ -127,7 +127,7 @@ export function AqiStatusCard({
             <p className="text-xs font-medium text-white/85">Status</p>
             <p
               className={`truncate font-bold leading-tight tracking-[-0.02em] text-white ${
-                compact ? 'text-[22px]' : 'text-[26px] sm:text-[32px]'
+                compact ? 'text-[22px]' : 'text-[24px] sm:text-[32px]'
               }`}
             >
               {current.indicator}
@@ -135,12 +135,12 @@ export function AqiStatusCard({
           </div>
         </div>
 
-        <div className="shrink-0 text-right">
+        <div className="ml-auto shrink-0 text-right">
           {hasPm25 ? (
             <p className="flex items-baseline justify-end gap-1.5 tabular-nums">
               <span
                 className={`font-bold leading-none tracking-[-0.02em] text-white ${
-                  compact ? 'text-[24px]' : 'text-[28px] sm:text-[34px]'
+                  compact ? 'text-[24px]' : 'text-[26px] sm:text-[34px]'
                 }`}
               >
                 <AnimatedNumber value={current.pm25} decimals={1} />
@@ -152,7 +152,7 @@ export function AqiStatusCard({
           ) : (
             <span
               className={`font-bold leading-none text-white/75 tabular-nums ${
-                compact ? 'text-[24px]' : 'text-[28px] sm:text-[34px]'
+                compact ? 'text-[24px]' : 'text-[26px] sm:text-[34px]'
               }`}
             >
               —
