@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUp, ExternalLink, Info, X } from 'lucide-react'
+﻿import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ExternalLink, Info, X } from 'lucide-react'
 import { type CSSProperties, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AirisLogo } from './AirisLogo'
 
 interface OverviewFooterProps {
-  onOpenMap: () => void
+  onOpenMap?: () => void
   onResetToDefault: () => void
 }
 
@@ -89,10 +90,6 @@ export function OverviewFooter({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [activeInfoTab])
 
-  const handleScrollTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   const handleResetAndTop = () => {
     onResetToDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -131,13 +128,13 @@ export function OverviewFooter({
               <h3 className="text-sm font-semibold text-[#0F172A]">Navigasi</h3>
               <ul className="mt-3.5 space-y-2.5 text-sm text-[#64748B]">
                 <li>
-                  <button
-                    type="button"
-                    onClick={onOpenMap}
+                  <Link
+                    to="/map"
+                    onClick={() => onOpenMap?.()}
                     className="cursor-pointer transition-colors hover:text-[#0F172A]"
                   >
                     Peta Kualitas Udara
-                  </button>
+                  </Link>
                 </li>
                 <li>
                   <button
@@ -246,19 +243,6 @@ export function OverviewFooter({
                 className="cursor-pointer transition-colors hover:text-[#0F172A]"
               >
                 Yogyakarta, Indonesia
-              </button>
-
-              <span aria-hidden="true" className="text-[#CBD5E1]">
-                ·
-              </span>
-
-              <button
-                type="button"
-                onClick={handleScrollTop}
-                className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#0F172A] transition-colors hover:text-[#0F766E]"
-              >
-                <span>Kembali ke Atas</span>
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>

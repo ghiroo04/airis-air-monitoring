@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import {
   type AirSensitivity,
   type SavedLocation,
@@ -19,7 +20,6 @@ import {
 import type { GeoSearchResult, LocationAirData } from '../types/airQuality'
 import { isCoordinateLocationName } from '../utils/airIndicator'
 import { TAP_PRESS } from '../utils/motion'
-import { ProfileModal } from './ProfileModal'
 
 interface ProfileMenuProps {
   data: LocationAirData
@@ -79,8 +79,8 @@ export function ProfileMenu({
     isLocationSaved,
   } = useUserSession()
 
+  const location = useLocation()
   const [isOpen, setIsOpen] = useState(false)
-  const [isModalOpen, setIsModalOpen] = useState(false)
   const [avatarFailed, setAvatarFailed] = useState(false)
   const [loginError, setLoginError] = useState<string | null>(null)
 
@@ -160,9 +160,8 @@ export function ProfileMenu({
     setIsOpen(false)
   }
 
-  const openFullProfile = () => {
+  const closeMenu = () => {
     setIsOpen(false)
-    setIsModalOpen(true)
   }
 
   return (
@@ -234,9 +233,10 @@ export function ProfileMenu({
               {user ? (
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={openFullProfile}
+                    <Link
+                      to="/profile"
+                      state={{ from: location.pathname }}
+                      onClick={closeMenu}
                       title="Ubah foto & profil"
                       className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white/90 bg-[#0F172A] shadow-xs ring-1 ring-[#0F172A]/10 transition-transform hover:scale-105"
                     >
@@ -253,7 +253,7 @@ export function ProfileMenu({
                           {getInitials(displayName)}
                         </span>
                       )}
-                    </button>
+                    </Link>
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold tracking-[-0.015em] text-[#0F172A]">
@@ -275,9 +275,10 @@ export function ProfileMenu({
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={openFullProfile}
+                  <Link
+                    to="/profile"
+                    state={{ from: location.pathname }}
+                    onClick={closeMenu}
                     className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/80 bg-white/70 px-3 py-2 text-xs font-semibold text-[#0F172A] shadow-2xs transition-colors hover:bg-white/95"
                   >
                     <Settings2
@@ -285,7 +286,7 @@ export function ProfileMenu({
                       aria-hidden="true"
                     />
                     <span>Atur Profil & Foto</span>
-                  </button>
+                  </Link>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -326,9 +327,10 @@ export function ProfileMenu({
                     </p>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={openFullProfile}
+                  <Link
+                    to="/profile"
+                    state={{ from: location.pathname }}
+                    onClick={closeMenu}
                     className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/80 bg-white/70 px-3 py-1.5 text-[11px] font-semibold text-[#0F172A] transition-colors hover:bg-white/95"
                   >
                     <Settings2
@@ -336,7 +338,7 @@ export function ProfileMenu({
                       aria-hidden="true"
                     />
                     <span>Atur Profil & Foto (Tamu)</span>
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -457,15 +459,6 @@ export function ProfileMenu({
           </motion.div>
         )}
       </AnimatePresence>
-
-      <ProfileModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        data={data}
-        currentLocationLabel={currentLocationLabel}
-        currentCountry={currentCountry}
-        onJumpToSaved={handleJumpToSaved}
-      />
     </div>
   )
 }

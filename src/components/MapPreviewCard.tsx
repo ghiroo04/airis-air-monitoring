@@ -23,6 +23,7 @@ import {
   Tooltip,
   useMap,
 } from 'react-leaflet'
+import { Link } from 'react-router-dom'
 import airisMapLogo from '../assets/Airis Map Logo.svg'
 import { type CityAirSummary, getAqiVisualMeta } from '../data/cityDirectory'
 import {
@@ -45,7 +46,7 @@ interface MapPreviewCardProps {
   status: StatusKey
   cities?: CityAirSummary[]
   onSelectCity?: (city: CityAirSummary) => void
-  onOpenMap: () => void
+  onOpenMap?: () => void
 }
 
 const DEFAULT_PREVIEW_ZOOM = 12
@@ -311,14 +312,12 @@ export function MapPreviewCard({
         </Marker>
       </MapContainer>
 
-      <motion.button
-        type="button"
-        whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-        whileTap={TAP_PRESS}
-        onClick={onOpenMap}
+      <Link
+        to="/map"
+        onClick={() => onOpenMap?.()}
         aria-label={`Buka Airis Map layar penuh untuk ${locationName}`}
         title="Buka Airis Map layar penuh"
-        className="airis-glass-control group absolute top-3.5 right-3.5 z-[800] inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full px-4 py-2 text-[#0F172A] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+        className="airis-glass-control group absolute top-3.5 right-3.5 z-[800] inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full px-4 py-2 text-[#0F172A] transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
       >
         <img
           src={airisMapLogo}
@@ -331,7 +330,7 @@ export function MapPreviewCard({
           strokeWidth={1.85}
           aria-hidden="true"
         />
-      </motion.button>
+      </Link>
 
       <div className="absolute right-3 bottom-3 z-[800] flex flex-col gap-2">
         <div className="airis-glass-control flex flex-col overflow-hidden rounded-2xl">
